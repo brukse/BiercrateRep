@@ -32,16 +32,17 @@ class Crate(object):
     def Run(self):
         mnuSel = 1
         self.FillUnique()
-        try:
-            while mnuSel > 0 and mnuSel != 7:
-                self.PrintMenu()
+        while mnuSel > 0:
+            self.PrintMenu()
+            try:
                 mnuSel = int(input('Skriv en siffra: \n\r'))
-                self.PySwitch(mnuSel)
-                self.PrintCrate()
-
-        except TypeError as exinst:
-            print(exinst.args)
-            print(exinst)
+            except ValueError:
+                print('Ogiltigt val, skriv en siffra.')
+                continue
+            if mnuSel <= 0:
+                break
+            self.PySwitch(mnuSel)
+            self.PrintCrate()
 
         #except Exception as exinst:
         #    print(exinst.args)
@@ -61,14 +62,15 @@ class Crate(object):
         print('7: ???????')
         print('8: Töm allt innehåll i backen.')
         print('9: Skriv ut innehållet i backen.')
+        print('0: Avsluta.')
 
     def FillUniqueCrate(self):
-        for b in self.uniqueDrinks:
-            if b not in self.crateContent:
+        for b in self.unique_drinks:
+            if b not in self.crate_content:
                 self.FillCrate(b)
 
     def FillCrate(self,aBottle):
-        self.crateContent.append(aBottle)
+        self.crate_content.append(aBottle)
 
     def FillRandomCrate(self):
         print('Not implemented')
@@ -80,10 +82,10 @@ class Crate(object):
         print('Not implemented')
 
     def EmptyCrate(self):
-        self.crateContent = []
+        self.crate_content = []
 
     def PrintCrate(self):
-        for b in self.crateContent:
+        for b in self.crate_content:
             print(b.bottleName , str(b.price) , b.drinktype)
 
 
@@ -95,14 +97,17 @@ class Crate(object):
             2 : self.FillRandomCrate,
             3 : self.FillChosenBottles,
             4 : self.SwitchBottles,
-            5 : 'pass',
-            6 : 'pass',
-            7 : 'pass',
+            5 : self.NotImplemented,
+            6 : self.NotImplemented,
+            7 : self.NotImplemented,
             8 : self.EmptyCrate,
             9 : self.PrintCrate,
         }
-        func = mnuoptions.get(mnuChoice, lambda: "nothing")
+        func = mnuoptions.get(mnuChoice, self.NotImplemented)
         return func()
+
+    def NotImplemented(self):
+        print('Not implemented')
 
 class Bottle(object):
     """This is a Bottle"""
